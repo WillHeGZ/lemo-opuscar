@@ -15,6 +15,16 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 **Films outside `styles/` are the user's: no LemoLab credit, no watermark.**
 
+## House rules（本 fork 的固定规范，覆盖上游默认）
+
+- **每支片子默认带片头封面（cover / title card），并加在成片最开头**；只有用户当次明确说“不要封面”才省略。这条覆盖 `STYLE.md` 里“不要标题字卡 / no slide / no title card”之类的默认（黑板粉笔、白板讲解等风格都适用）。
+- **封面必须用该片真实的绘制代码渲染**，与成片同分辨率、帧率、声音规格；不要用外部修图软件、贴图或纯 PIL 排版冒充。封面设计属于片子的一部分（不是另做一张宣传图）。
+- **封面内容**：片名/主题大字 + 与该片视觉语言一致的符号（用上该片的追踪色/关键意象）+ 副题或系列小字（可选）；保持该风格的材料、光线与相机语法。文字、符号只能按风格的出场方式出现（如粉笔逐笔写出，不淡入）。
+- **时长与阅读**：全部封面文字写完后至少静置 **4 s**（`DIRECTOR.md` §7 “Hold a title card at least 4 s”）；封面文字纳入 `window.TEXTS` 的 readcheck，且不得与字幕板冲突（封面一般无字幕、无旁白）。成片总时长 = 封面时长 + 正片时长。
+- **切入正片与时间线**：封面结束用硬切或该风格允许的转场进入正片；封面专用笔画、文字、符号在切入正片后**不得残留**在画面里（给封面元素打 `cover` 标记并在合成器里按 `t < coverEnd` 条件绘制）。正片的字、时间线、字幕、旁白、配乐、事件（`EV`）、镜头、wipe 等整体平移 `OFF = 封面时长`，`subtitles_<lang>.srt` 时间码同步顺延；`build.sh` 可一键重跑。
+- **交付**：除原有清单外，交付封面静帧 `cover.jpg`（已完成封面、无字幕）并在 `TREATMENT.md` 里记封面一镜与总时长；`poster.jpg` 仍从正片里选。故事板（若用户要求）包含封面镜头。
+- **验收**：成片开头确有封面段（能读出片名，封面文字完成后再停 ≥4 s）；切入后无封面残留；readcheck 通过；音量约 −14 LUFS、无黑帧；`CREDITS`/`FACTS` 如有新字或新素材同步更新。
+
 ## Start
 
 - **Their own styles first.** If `~/lemo-my-styles/README.md` exists, read it: it lists every style the user has saved, wherever it's kept, and their own styles ([`MY-STYLES.md`](MY-STYLES.md)) count like library styles. When they name a style, look there first, then in the library.

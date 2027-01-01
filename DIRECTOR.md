@@ -63,7 +63,7 @@ Render them with the real drawing code, not a mock-up, and check them yourself a
 
 ### The storyboard (only if the user asked for one)
 
-Render 6–9 key shots with the real drawing code, tiled into one sheet (`core/render/sheet.py`) with shot number, framing, duration and line under each. Send it with the logline and what you are least sure about, and **wait for approval**. If the user didn't ask for one, don't stop.
+Render 6–9 key shots with the real drawing code, tiled into one sheet (`core/render/sheet.py`) with shot number, framing, duration and line under each. Include the opening cover shot (AGENTS.md, House rules). Send it with the logline and what you are least sure about, and **wait for approval**. If the user didn't ask for one, don't stop.
 
 ## 6. Sound is half the film
 
@@ -124,7 +124,8 @@ Render 6–9 key shots with the real drawing code, tiled into one sheet (`core/r
 
 **Deliver**, in the project folder (the complete list):
 
-- `<name>.mp4` (24 fps unless `STYLE.md` sets another rate, about −14 LUFS) and `poster.jpg`;
+- `<name>.mp4` (24 fps unless `STYLE.md` sets another rate, about −14 LUFS) — opening with the cover segment required by AGENTS.md (House rules) — and `poster.jpg` plus `cover.jpg` (the finished cover frame, no subtitles);
+- `subtitles_<lang>.srt` time codes shifted by the cover duration when subtitles are burned in;
 - `<name>.srt`, when the film has narration, dialogue or subtitles; when the subtitles are burned into the picture, `subtitles_<lang>.srt` instead (desktop players load a `.srt` named like the video on top of the picture, so every line would show twice);
 - `TREATMENT.md`;
 - `CREDITS`: every third-party asset in the film (sample libraries, music, fonts, images, the voice engine) with its source and licence (TECHNIQUE.md §11);
